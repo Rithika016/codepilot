@@ -1,0 +1,60 @@
+{
+  "provider": "mock",
+  "total_cases": 4,
+  "task_success_rate": 1.0,
+  "file_localization_rate": 1.0,
+  "tests_pass_rate": 1.0,
+  "avg_latency_ms": 7715.5,
+  "total_tokens": 6200,
+  "total_cost_usd": 0.0052,
+  "cases": [
+    {
+      "id": "bench-bug-01",
+      "category": "bugfix",
+      "status": "COMPLETED",
+      "localized_correct_file": true,
+      "tests_status": "PASS",
+      "repair_attempts": 0,
+      "tokens_used": 1550,
+      "cost_usd": 0.0013,
+      "latency_ms": 7582,
+      "human_approved": true
+    },
+    {
+      "id": "bench-feat-02",
+      "category": "feature",
+      "status": "COMPLETED",
+      "localized_correct_file": true,
+      "tests_status": "PASS",
+      "repair_attempts": 0,
+      "tokens_used": 1550,
+      "cost_usd": 0.0013,
+      "latency_ms": 7083,
+      "human_approved": true
+    },
+    {
+      "id": "bench-refactor-03",
+      "category": "refactor",
+      "status": "COMPLETED",
+      "localized_correct_file": true,
+      "tests_status": "PASS",
+      "repair_attempts": 0,
+      "tokens_used": 1550,
+      "cost_usd": 0.0013,
+      "latency_ms": 9317,
+      "human_approved": true
+    },
+    {
+      "id": "bench-test-04",
+      "category": "test_generation",
+      "status": "COMPLETED",
+      "localized_correct_file": true,
+      "tests_status": "PASS",
+      "repair_attempts": 0,
+      "tokens_used": 1550,
+      "cost_usd": 0.0013,
+      "latency_ms": 6880,
+      "human_approved": true
+    }
+  ]
+}

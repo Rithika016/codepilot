@@ -1,0 +1,46 @@
+[
+  {
+    "id": "bench-bug-01",
+    "category": "bugfix",
+    "title": "Fix off-by-one in pagination helper",
+    "description": "Inspect paginate in utils.py and ensure page offsets are calculated accurately.",
+    "expected_file": "utils.py",
+    "files": {
+      "utils.py": "def paginate(items: list[int], page: int, size: int) -> list[int]:\n    start = (page - 1) * size\n    return items[start : start + size]\n",
+      "test_utils.py": "from utils import paginate\n\ndef test_paginate():\n    assert paginate([1, 2, 3, 4], 1, 2) == [1, 2]\n"
+    }
+  },
+  {
+    "id": "bench-feat-02",
+    "category": "feature",
+    "title": "Add login rate limit guard",
+    "description": "Inspect authenticate_user in auth.py and prepare rate limit hook.",
+    "expected_file": "auth.py",
+    "files": {
+      "auth.py": "def authenticate_user(username: str) -> bool:\n    return bool(username)\n",
+      "test_auth.py": "from auth import authenticate_user\n\ndef test_auth():\n    assert authenticate_user('alice') is True\n"
+    }
+  },
+  {
+    "id": "bench-refactor-03",
+    "category": "refactor",
+    "title": "Refactor config loader",
+    "description": "Inspect load_config in config_loader.py and improve clarity.",
+    "expected_file": "config_loader.py",
+    "files": {
+      "config_loader.py": "def load_config(env: str) -> dict[str, str]:\n    return {'env': env}\n",
+      "test_config.py": "from config_loader import load_config\n\ndef test_load():\n    assert load_config('prod')['env'] == 'prod'\n"
+    }
+  },
+  {
+    "id": "bench-test-04",
+    "category": "test_generation",
+    "title": "Verify math helper edge cases",
+    "description": "Inspect divide in math_ops.py and ensure tests pass.",
+    "expected_file": "math_ops.py",
+    "files": {
+      "math_ops.py": "def divide(a: float, b: float) -> float:\n    if b == 0:\n        raise ValueError('zero')\n    return a / b\n",
+      "test_math_ops.py": "from math_ops import divide\n\ndef test_divide():\n    assert divide(10, 2) == 5.0\n"
+    }
+  }
+]
