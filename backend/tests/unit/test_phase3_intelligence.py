@@ -3,9 +3,11 @@
 import subprocess
 from pathlib import Path
 
+import pytest
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
+from app.core.exceptions import ValidationError
 from app.db import Repository, User
 from app.indexing.indexer import index_repository
 from app.ingestion.git_safe import collect_repo_files, validate_git_ref
@@ -23,11 +25,8 @@ def test_git_ref_validation_blocks_injection() -> None:
     assert validate_git_ref("main") == "main"
     assert validate_git_ref("feature/rate-limit") == "feature/rate-limit"
     for bad in ("../etc/passwd", "-c core.pager=sh", "main; rm -rf /", ""):
-        try:
+        with pytest.raises(ValidationError):
             validate_git_ref(bad)
-            raise AssertionError(f"Expected ValidationError for {bad}")
-        except Exception:
-            pass
 
 
 def test_collect_repo_files_excludes_secrets_binaries_and_vendor(tmp_path: Path) -> None:

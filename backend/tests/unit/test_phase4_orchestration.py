@@ -6,7 +6,7 @@ import pytest
 from sqlalchemy.orm import Session
 
 from app.core.exceptions import BudgetExceededError, SecurityViolationError, StateTransitionError
-from app.db import Repository, Snapshot, Task, User
+from app.db import Repository, Task, User
 from app.llm.provider import LLMUsage, check_and_record_budget, detect_prompt_injection
 from app.orchestrator.state_machine import TaskState, transition_task
 from app.tools.registry import TypedToolRunner

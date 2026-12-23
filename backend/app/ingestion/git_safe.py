@@ -5,6 +5,7 @@ import hashlib
 import os
 import re
 import shutil
+import stat
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
@@ -96,9 +97,6 @@ def _run_git(args: list[str], cwd: Path | None = None, timeout: int = 30) -> str
     if proc.returncode != 0:
         raise ValidationError(f"Git command failed ({' '.join(args)}): {proc.stderr.strip()}")
     return proc.stdout.strip()
-
-
-import stat
 
 
 def _force_rmtree(path: Path) -> None:
