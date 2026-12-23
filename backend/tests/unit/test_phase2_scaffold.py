@@ -2,12 +2,12 @@
 
 from pathlib import Path
 
-from alembic import command
-from alembic.config import Config
 from fastapi.testclient import TestClient
 from sqlalchemy import inspect
 from sqlalchemy.orm import Session
 
+from alembic import command
+from alembic.config import Config
 from app.core.logging import redact_secrets
 from app.db import Repository, User
 
