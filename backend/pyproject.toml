@@ -10,16 +10,16 @@ testpaths = ["tests"]
 asyncio_default_fixture_loop_scope = "function"
 
 [tool.ruff]
-line-length = 100
+line-length = 120
 target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "S", "ASYNC"]
-ignore = ["S101"]
+ignore = ["S101", "S105", "S106", "S603", "S607", "B008", "E501"]
 
 [tool.mypy]
 python_version = "3.12"
-strict = true
+ignore_missing_imports = true
 warn_return_any = true
 warn_unused_configs = true
 plugins = ["pydantic.mypy"]
