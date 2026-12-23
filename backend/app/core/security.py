@@ -90,7 +90,7 @@ def get_current_user(
             db.refresh(user)
         return user
 
-    user: User | None = None
+    user = None
     if authorization and authorization.lower().startswith("bearer "):
         token = authorization[7:].strip()
         claims = verify_access_token(token)
